@@ -102,16 +102,26 @@ function drawLineToElement(lineEl, aEl, bEl, svgEl) {
   const ra = aEl.getBoundingClientRect();
   const rb = bEl.getBoundingClientRect();
   const rs = svgEl.getBoundingClientRect();
+  // Rects are in screen pixels; convert back to arena pixels when fitArena() has scaled it down
+  const scale = rs.width / svgEl.parentElement.offsetWidth || 1;
 
-  const x1 = ra.left + ra.width / 2 - rs.left;
-  const y1 = ra.top + ra.height / 2 - rs.top;
-  const x2 = rb.left + rb.width / 2 - rs.left;
-  const y2 = rb.top + rb.height / 2 - rs.top;
+  const x1 = (ra.left + ra.width / 2 - rs.left) / scale;
+  const y1 = (ra.top + ra.height / 2 - rs.top) / scale;
+  const x2 = (rb.left + rb.width / 2 - rs.left) / scale;
+  const y2 = (rb.top + rb.height / 2 - rs.top) / scale;
 
   lineEl.setAttribute("x1", x1);
   lineEl.setAttribute("y1", y1);
   lineEl.setAttribute("x2", x2);
   lineEl.setAttribute("y2", y2);
+}
+
+// The arena is laid out at a fixed 980px, so scale the whole block down on narrower screens
+function fitArena() {
+  const block = document.querySelector(".quizBlock");
+  const scale = Math.min(1, block.parentElement.querySelector("#status").offsetWidth / block.offsetWidth);
+  block.style.transform = scale < 1 ? `scale(${scale})` : "";
+  block.style.marginBottom = scale < 1 ? `${-block.offsetHeight * (1 - scale)}px` : "";
 }
 
 function findPairIndexByValue(pairs, value) {

@@ -17,15 +17,34 @@ h2
 	font-size: 22px;
 }
 
+.backNav
+{
+	max-width: 1020px;
+	margin: 0 auto;
+}
+
+.backNav a
+{
+	display: inline-block;
+	padding: 8px 10px;
+	color: #f0f0ff;
+	text-decoration: none;
+}
+
+.backNav a:hover
+{
+	text-decoration: underline;
+}
+
 .titleBar
 {
 	margin: 0 auto;
-	margin-top: 25px;
+	margin-top: 5px;
 	padding: 20px;
 	border-radius: 25px;
 	text-align: center;
 	background-color: #f0f0ff;
-	width: 980px;
+	max-width: 980px;
 }
 
 .alert
@@ -57,7 +76,7 @@ h2
 	padding: 20px;
 	border-radius: 25px;
 	background-color: #f0f0ff;
-	width: 980px;
+	max-width: 980px;
 }
 
 .quizBlock
@@ -69,6 +88,7 @@ h2
 	margin: 0 auto;
 	margin-top: 20px;
 	height: 760px;
+	transform-origin: top left;
 	//text-align: center;
 }
 
@@ -114,6 +134,19 @@ h2
 	text-align: center;
 	background-color: #CCAAFF;
 	color: #330066;
+}
+
+@media (max-width: 700px)
+{
+	body { margin: 4px; }
+	.titleBar, .quizContainer { padding: 10px; margin-top: 10px; }
+	.titleBar { margin-top: 0; }
+	.titleBar h1 { font-size: 18px; }
+	.titleBar h2 { font-size: 15px; }
+	.scoreCount { width: 64px; height: 60px; }
+
+	/* Bigger tap area around the small location markers (margin cancels the padding) */
+	.quizBlock img[id^="t"]:not([id^="tow"]) { padding: 30px 10px; margin: -30px -10px; }
 }
 
 #lines {

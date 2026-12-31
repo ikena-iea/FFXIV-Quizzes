@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -23,6 +24,8 @@ header{width:100%;max-width:1120px;display:flex;align-items:center;
 .logo-block h1{font-family:"Rajdhani",sans-serif;font-size:26px;font-weight:700;
   letter-spacing:2px;color:var(--accent)}
 .logo-block p{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.back-link{display:inline-block;padding:6px 10px 6px 0;font-size:12px;color:var(--muted);text-decoration:none}
+.back-link:hover{color:var(--accent)}
 .score-row{display:flex;gap:14px}
 .score-pill{padding:5px 16px;border-radius:999px;font-family:"Rajdhani",sans-serif;
   font-weight:700;font-size:15px;letter-spacing:1px;border:1px solid}
@@ -271,11 +274,25 @@ main{width:100%;max-width:1120px;display:grid;grid-template-columns:300px 1fr;ga
   background:radial-gradient(circle,#f0525299 0%,transparent 70%);
   border:2px solid #f05252;
 }
+
+/* Phones / narrow screens: one column, with the arena right below the situation text */
+@media (max-width:800px){
+  main{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sidebar{display:contents}
+  .sidebar > *{order:2}
+  .sidebar > :nth-child(1),.sidebar > :nth-child(2){order:0}
+  .arena-panel{order:1;padding:6px}
+  .score-pill{padding:4px 10px;font-size:13px;white-space:nowrap}
+}
+@media (max-width:480px){
+  .target-box{width:19px;height:19px;border-width:2px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="logo-block">
+    <a class="back-link" href="../index.html">&larr; All quizzes</a>
     <h1>QUIZ TIME</h1>
     <p>M12S Phase 2 · Banana Codex · Replication 2</p>
   </div>
@@ -810,7 +827,8 @@ function setActivePhase(){
 function fullReset(){
   setAnimating(false);
   currentQ=null; answered=false; questionNum=0;
-  hideAllTargets(); clearClones(); clearTethers(); hideTip(); hideP2Panel(); clearBossClones(); hideP3Targets(); hideP4Targets(); clearP5Anim();
+  hideAllTargets(); clearClones(); clearTethers(); hideTip(); hideP2Panel(); clearBossClones(); hideP3Targets(); hideP4Targets(); hideP6Targets(); clearP5Anim();
+  document.querySelectorAll(".p5-stack-target").forEach(b=>b.remove());
   resetAllPlayerPositions();
   buildPhaseIndicator();
   unlockNewQuestion();
@@ -1165,6 +1183,7 @@ function p5PlayNext(){
     });
   } else if(p5Step === 1){
     animateDefamAndEcho(() => {
+      setAnimating(false);
       hideP5Panel();
       showP5StackQuestion();
     });
@@ -1184,6 +1203,7 @@ function p5PlayNext(){
     });
   } else if(p5Step === 4){
     animateDodgeBoss(() => {
+      setAnimating(false);
       p5Step++;
       hideP5Panel();
       hideTip();

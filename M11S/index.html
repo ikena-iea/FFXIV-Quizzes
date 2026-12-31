@@ -1,6 +1,7 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="og:title" content="M11S Split Arena" />
     <title>M11S Quiz Time!</title>
 
@@ -152,6 +153,8 @@
   </head>
 
   <body>
+    <nav class="backNav"><a href="../index.html">&larr; All quizzes</a></nav>
+
     <!-- Title Bar -->
     <div class="titleBar">
       <!-- Title div -->
@@ -600,7 +603,8 @@
         }
         if (step === 5 || step === 12) {
           // if fail
-          if (storedChoice % 2 === 0 && leftRight) {
+          if ((storedChoice % 2 === 0) === leftRight) {
+            // even choices = left half, odd = right half; leftRight = cleave hits the left half
             lose++;
             setBgAndColor("gradeBlock", "#FF99CC", "#660033");
             setBgAndColor("status", "#FF99CC", "#660033");
@@ -642,6 +646,8 @@
               setText("status", "<strong>[PASS]</strong> - You've gone to the location correctly. Now do it again.");
               setText("gradeBlock", "New set of tethers will be assigned to the previous baiters soon.");
             } else {
+              win++;
+              setText("winText", win);
               setBgAndColor("status", "#AAFFAA", "#006600");
               setText("status", "<strong>[PASS]</strong> - You've done it! This ends the quiz. Next you go close to the boss to take stack, but remember which corner you're from so that you can take the final towers for arena slam.");
               setText("gradeBlock", "Press the refresh icon or change role to start again.");
@@ -1192,6 +1198,8 @@
         moveImage(unitID, targetPos[0], targetPos[1]);
       }
 
+      window.addEventListener("resize", fitArena);
+      fitArena();
       window.onload = setupBoard();
     </script>
   </body>
