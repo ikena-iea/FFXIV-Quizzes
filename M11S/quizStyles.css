@@ -17,10 +17,29 @@ h2
 	font-size: 22px;
 }
 
+.backNav
+{
+	max-width: 1020px;
+	margin: 0 auto;
+}
+
+.backNav a
+{
+	display: inline-block;
+	padding: 8px 10px;
+	color: #f0f0ff;
+	text-decoration: none;
+}
+
+.backNav a:hover
+{
+	text-decoration: underline;
+}
+
 .titleBar
 {
 	margin: 0 auto;
-	margin-top: 25px;
+	margin-top: 5px;
 	padding: 20px;
 	border-radius: 25px;
 	text-align: center;
@@ -121,6 +140,7 @@ h2
 {
 	body { margin: 4px; }
 	.titleBar, .quizContainer { padding: 10px; margin-top: 10px; }
+	.titleBar { margin-top: 0; }
 	.titleBar h1 { font-size: 18px; }
 	.titleBar h2 { font-size: 15px; }
 	.scoreCount { width: 64px; height: 60px; }
